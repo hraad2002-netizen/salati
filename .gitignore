@@ -1,3 +1,4 @@
 .firebase/
 *.log
 node_modules/
+android/

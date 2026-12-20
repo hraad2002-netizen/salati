@@ -1,0 +1,7 @@
+{
+  "appId": "iq.salati.app",
+  "appName": "صلاتي",
+  "webDir": "public",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

@@ -1053,3 +1053,4 @@ renderHome(true);
 setInterval(()=>{if(cur==='home')tickHome();else{HS=homeState();const bells=store.get('bells',{});for(const[k,n]of PR){const id=k+Math.floor(HS.T[k]/864e5);if(bells[k]&&HS.now>=HS.T[k]&&HS.now<HS.T[k]+3000&&!fired[id]){fired[id]=1;toast('حان الآن وقت صلاة '+n);beep()}}}},1000);
 </script>
 <script src="groups.js"></script>
+<script src="native.js"></script>
