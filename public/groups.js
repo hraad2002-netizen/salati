@@ -41,7 +41,7 @@ const BK=window.GROUPS_BACKEND||realBackend();
 /* ---------- الحالة المحلية للنشر ---------- */
 function myStatus(){
   const P=prayedAll(),week=[6,5,4,3,2,1,0].map(o=>cntDay(dayKey(-o),P)),si=streakInfo();
-  return{name:G.user?G.user.name:'',photo:G.user?G.user.photo:'',date:gToday(),week,streak:si.s,best:si.best};
+  return{phone:store.get('gphone',''),name:G.user?G.user.name:'',photo:G.user?G.user.photo:'',date:gToday(),week,streak:si.s,best:si.best};
 }
 function gPush(){if(!BK||!G.user)return;G.groups.forEach(g=>{BK.pushStatus(g.id,myStatus()).catch(()=>{})})}
 let gPT;function gPushSoon(){clearTimeout(gPT);gPT=setTimeout(gPush,800)}
@@ -55,7 +55,7 @@ function renderGroups(){
   const b=gBody();if(!b)return;
   if(!BK){b.innerHTML=`<div class="streak"><b style="font-size:17px">المجموعات تحتاج إعداد Firebase</b><small>افتح ملف <b>firebase-config.js</b> وضع إعدادات مشروعك فيه كما في README، ثم أعد نشر الموقع.</small></div>`;return}
   if(!G.user){b.innerHTML=`<div class="streak" style="align-items:center;text-align:center"><b style="font-size:18px">صلّوا معاً</b><small>أنشئ مجموعة لعائلتك أو أصدقائك، وشاهدوا من أتمّ صلاته اليوم، وذكّروا بعضكم بلطف.</small><button class="gbtn" style="padding:12px 22px" data-g="signin">الدخول بحساب Google</button>${G.err?`<small style="color:#C0392B">${gesc(G.err)}</small>`:''}</div>`;return}
-  const me=`<div class="gme"><span class="gav">${G.user.photo?`<img src="${gesc(G.user.photo)}" alt="">`:gesc(G.user.name[0]||'؟')}</span><span style="flex:1;min-width:0"><b>${gesc(G.user.name)}</b></span><button class="sbtn" data-g="signout">خروج</button></div>`;
+  const me=`<div class="gme"><span class="gav">${G.user.photo?`<img src="${gesc(G.user.photo)}" alt="">`:gesc(G.user.name[0]||'؟')}</span><span style="flex:1;min-width:0"><b>${gesc(G.user.name)}</b></span><button class="sbtn" data-g="phone">رقمي</button><button class="sbtn" data-g="signout">خروج</button></div>`;
   if(G.ui==='group'&&G.cur){renderGroupView(me);return}
   b.innerHTML=`${me}
   <div class="sec">مجموعاتي</div>
@@ -73,11 +73,11 @@ function renderGroupView(me){
   const nd=G.nudges.length?`<div class="occ" style="cursor:default">${ic('bell','width:22px;height:22px')}<span class="t"><b>تذكير لك</b><small>${G.nudges.map(n=>gesc(n.fromName)).join('، ')} يذكّرك بالصلاة، تقبّل الله</small></span></div>`:'';
   gBody().innerHTML=`${me}
   <button class="sbtn" data-g="back" style="align-self:flex-start">${ic('next','width:16px;height:16px;vertical-align:middle')} المجموعات</button>
-  <div class="cont" style="grid-template-columns:1fr auto"><div><b style="font-size:19px">${gesc(g.name)}</b><br><span class="where2">رمز الانضمام: <span style="direction:ltr;display:inline-block;letter-spacing:2px;font-weight:800">${gesc(g.code)}</span></span></div><button class="gbtn" data-g="copycode" data-a="${gesc(g.code)}">نسخ</button>
+  <div class="cont" style="grid-template-columns:1fr auto"><div><b style="font-size:19px">${gesc(g.name)}</b><br><span class="where2">رمز الانضمام: <span style="direction:ltr;display:inline-block;letter-spacing:2px;font-weight:800">${gesc(g.code)}</span></span></div><span style="display:flex;flex-direction:column;gap:6px"><button class="gbtn" data-g="copycode" data-a="${gesc(g.code)}">نسخ الرمز</button><button class="gbtn" data-g="invite" style="background:#25D366;color:#06260f">دعوة واتساب</button></span>
   <div class="bar"><i style="width:${all?(tot/all*100).toFixed(0):0}%"></i></div><small style="grid-column:1/-1;opacity:.9">اليوم: ${AR(tot)} من ${AR(all)} صلاة • أتمّ الخمس ${AR(full)} من ${AR(g.members.length)}</small></div>
   ${nd}
   <div class="sec">اليوم</div>
-  ${st.map(s=>{const mine=G.user&&s.uid===G.user.uid,c=gCount(s),sent=G.sent[g.id+s.uid];return`<div class="grow"><span class="gav">${s.photo?`<img src="${gesc(s.photo)}" alt="">`:gesc((s.name||'؟')[0])}</span><span class="gn"><b>${gesc(s.name||'عضو')}${mine?' (أنت)':''}</b><small>الاستمرار ${AR(s.streak||0)} ${dayWord(s.streak||0)}</small></span>${gDots(c)}${!mine&&c<5?`<button class="sbtn" data-g="nudge" data-a="${gesc(s.uid)}"${sent?' disabled':''}>${sent?'تم التذكير':'ذكّره'}</button>`:''}</div>`}).join('')||'<div class="empty">لا توجد بيانات بعد. افتح الرئيسية وحدّد صلواتك لتظهر هنا.</div>'}
+  ${st.map(s=>{const mine=G.user&&s.uid===G.user.uid,c=gCount(s),sent=G.sent[g.id+s.uid];return`<div class="grow"><span class="gav">${s.photo?`<img src="${gesc(s.photo)}" alt="">`:gesc((s.name||'؟')[0])}</span><span class="gn"><b>${gesc(s.name||'عضو')}${mine?' (أنت)':''}</b><small>الاستمرار ${AR(s.streak||0)} ${dayWord(s.streak||0)}</small></span>${gDots(c)}${!mine&&c<5?`<button class="sbtn" data-g="nudge" data-a="${gesc(s.uid)}"${sent?' disabled':''}>${sent?'تم التذكير':'ذكّره'}</button><button class="sbtn" data-g="wa" data-a="${gesc(s.uid)}" style="border-color:#25D366">واتساب</button>`:''}</div>`}).join('')||'<div class="empty">لا توجد بيانات بعد. افتح الرئيسية وحدّد صلواتك لتظهر هنا.</div>'}
   <div class="sec">أنشط هذا الأسبوع</div>
   ${lead.map((s,i)=>`<div class="orow"><span class="od">${AR(i+1)}</span><span class="ot">${gesc(s.name||'عضو')}<small>${AR(s.week.reduce((x,y)=>x+y,0))} صلاة من ${AR(35)}</small></span></div>`).join('')||'<div class="empty">—</div>'}
   <button class="more" data-g="leave" data-a="${g.id}">${G.confirmLeave===g.id?'اضغط مرة أخرى لتأكيد المغادرة':'مغادرة المجموعة'}</button>
@@ -113,6 +113,10 @@ document.addEventListener('click',async e=>{
       case'back':G.ui='list';gUnsub('st');gUnsub('nd');G.cur=null;return renderGroups();
       case'create':{const n=($('#gName')||{}).value.trim();if(!n){toast('اكتب اسم المجموعة');return}G.busy=true;G.err='';const id=await BK.createGroup(n,G.user);G.busy=false;toast('تم إنشاء المجموعة');await new Promise(r=>setTimeout(r,500));const g=G.groups.find(x=>x.id===id);if(g)gOpen(id);else renderGroups();return}
       case'join':{const c=($('#gCode')||{}).value.trim();if(c.length<4){toast('اكتب رمز المجموعة');return}G.busy=true;G.err='';const id=await BK.joinGroup(c);G.busy=false;toast('تم الانضمام');await new Promise(r=>setTimeout(r,600));if(G.groups.find(x=>x.id===id))gOpen(id);else renderGroups();return}
+      case'invite':return gWA('',`السلام عليكم، أدعوك للانضمام إلى مجموعة «${G.cur.name}» في تطبيق صلاتي لنتشجع على الصلاة معاً.\nالرابط: ${location.origin+location.pathname}\nرمز الانضمام: ${G.cur.code}`);
+      case'wa':{const s=G.status.find(x=>x.uid===a)||{},c=gCount(s);return gWA(s.phone||'',`السلام عليكم ${s.name||''}، تذكير لطيف بالصلاة. أتممت اليوم ${AR(c)} من ${AR(5)} صلوات. تقبّل الله منك. (من تطبيق صلاتي)`)}
+      case'phone':return openSheet(`<h3>رقم واتساب</h3><p style="color:var(--muted);font-size:13px;margin:0 0 10px">اختياري. إن كتبته يراه أعضاء مجموعاتك فقط، ليرسلوا لك تذكيراً على واتساب. اكتبه مع رمز الدولة، مثل 9647701234567.</p><div class="stepper"><input class="gin" id="gPhone" inputmode="tel" style="direction:ltr" value="${gesc(store.get('gphone',''))}" placeholder="9647XXXXXXXXX"><button class="sbtn" data-g="phonesave">حفظ</button></div>`);
+      case'phonesave':{store.set('gphone',(($('#gPhone')||{}).value||'').replace(/\D/g,''));closeSheet();gPush();toast('تم الحفظ');return}
       case'copycode':return copy(a);
       case'nudge':await BK.nudge(G.cur.id,a,gToday(),G.user.name);G.sent[G.cur.id+a]=1;toast('أُرسل التذكير');return renderGroups();
       case'leave':if(G.confirmLeave!==a){G.confirmLeave=a;renderGroups();setTimeout(()=>{G.confirmLeave=null},4000);return}
@@ -120,4 +124,9 @@ document.addEventListener('click',async e=>{
     }
   }catch(x){G.busy=false;G.err=gErr(x);renderGroups()}
 });
+function gWA(phone,text){
+  let n=String(phone||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='964'+n.slice(1);
+  const a=document.createElement('a');a.href='https://wa.me/'+n+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  if(!n)toast('اختر الشخص أو المجموعة في واتساب ثم اضغط إرسال');
+}
 gStart();
