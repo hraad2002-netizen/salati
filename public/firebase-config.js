@@ -1,7 +1,9 @@
-/* ضع هنا إعدادات مشروعك: Firebase Console ← إعدادات المشروع ← تطبيقاتك ← تطبيق ويب ← firebaseConfig */
+/* إعدادات مشروع Firebase (قيم عامة، الحماية تأتي من قواعد Firestore) */
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCJ4sUlmTzDX9XTHrAS-oI2CZwBqUxXKpI",
+  authDomain: "salati-dbdc0.firebaseapp.com",
+  projectId: "salati-dbdc0",
+  storageBucket: "salati-dbdc0.firebasestorage.app",
+  messagingSenderId: "940543616429",
+  appId: "1:940543616429:web:d951ea654d420afb20ad24"
 };
