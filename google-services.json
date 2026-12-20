@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "940543616429",
+    "project_id": "salati-dbdc0",
+    "storage_bucket": "salati-dbdc0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940543616429:android:6555f5d5a03bee8b20ad24",
+        "android_client_info": {
+          "package_name": "iq.salati.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "940543616429-aapo7epo59hha77rmuovrjg55eaa0fkd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "iq.salati.app",
+            "certificate_hash": "143614810409e349404f35e0b0465e86e129435a"
+          }
+        },
+        {
+          "client_id": "940543616429-4gjis099mcjnmc4fnjrir381kjm2d5jb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVYS-j_skHq2DhxM8J_177ZYEAsJI72Ws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "940543616429-4gjis099mcjnmc4fnjrir381kjm2d5jb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
