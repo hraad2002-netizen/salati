@@ -10,6 +10,11 @@ service cloud.firestore {
       allow create: if signed() && request.resource.data.keys().hasOnly(['gid']);
     }
 
+    // رمز الإشعارات لهاتف كل مستخدم: يقرؤه ويكتبه صاحبه فقط (الخادم يقرؤه بصلاحيته الخاصة)
+    match /tokens/{uid} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
+
     match /groups/{gid} {
       allow read: if signed() && request.auth.uid in resource.data.members;
       allow create: if signed()

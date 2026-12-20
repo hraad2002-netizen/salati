@@ -23,7 +23,13 @@ function realBackend(){
       }
       return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
     },
-    signOut:()=>auth.signOut(),
+    signOut:async()=>{try{await db.collection('tokens').doc(uid()).delete()}catch(e){}return auth.signOut()},
+    saveToken:t=>db.collection('tokens').doc(uid()).set({token:t,updated:F.serverTimestamp()}),
+    async push(gid,to){
+      const u=window.PUSH_URL;if(!u)return;
+      const idt=await auth.currentUser.getIdToken();
+      await fetch(u,{method:'POST',headers:{'Authorization':'Bearer '+idt,'Content-Type':'application/json'},body:JSON.stringify({gid,to})});
+    },
     async createGroup(name,me){
       let code;for(let i=0;i<6;i++){code=mk();if(!(await db.collection('codes').doc(code).get()).exists)break}
       const ref=db.collection('groups').doc();
@@ -101,11 +107,27 @@ function gOpen(id){
   G.subs.nd=BK.listenNudges(id,gToday(),n=>{const had=G.nudges.length;G.nudges=n;if(n.length>had)toast('وصلك تذكير بالصلاة من '+n[n.length-1].fromName);if(G.ui==='group'&&cur==='groups')renderGroups()});
   BK.pushStatus(id,myStatus()).catch(()=>{});renderGroups();
 }
+/* إشعارات الدفع (تعمل داخل تطبيق أندرويد): نحفظ رمز هذا الهاتف ليصله التذكير حتى والتطبيق مغلق */
+async function gToken(){
+  const C=window.Capacitor,FM=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.FirebaseMessaging;
+  if(!FM||!BK||!BK.saveToken||!G.user)return;
+  try{
+    let p=await FM.checkPermissions();
+    if(p.receive!=='granted')p=await FM.requestPermissions();
+    if(p.receive!=='granted')return;
+    try{await FM.createChannel({id:'nudge',name:'تذكيرات الأصدقاء',description:'تذكير من أعضاء مجموعتك بالصلاة',importance:5,visibility:1,vibration:true})}catch(e){}
+    const r=await FM.getToken();if(r&&r.token)await BK.saveToken(r.token);
+    if(!G.tokL){G.tokL=1;
+      FM.addListener('tokenReceived',e=>{if(e&&e.token&&G.user)BK.saveToken(e.token).catch(()=>{})});
+      FM.addListener('notificationReceived',()=>toast('وصلك تذكير بالصلاة'));
+    }
+  }catch(e){}
+}
 function gStart(){
   if(!BK)return;
   BK.onAuth(u=>{
     G.user=u;gUnsub('gr');gUnsub('st');gUnsub('nd');G.groups=[];G.cur=null;G.ui='list';
-    if(u){G.subs.gr=BK.listenGroups(gs=>{if(!gs)return;G.groups=gs;if(G.cur){const n=gs.find(x=>x.id===G.cur.id);if(n)G.cur=n;else{G.cur=null;G.ui='list'}}gPush();if(cur==='groups')renderGroups()})}
+    if(u){gToken();G.subs.gr=BK.listenGroups(gs=>{if(!gs)return;G.groups=gs;if(G.cur){const n=gs.find(x=>x.id===G.cur.id);if(n)G.cur=n;else{G.cur=null;G.ui='list'}}gPush();if(cur==='groups')renderGroups()})}
     if(cur==='groups')renderGroups();
   });
 }
@@ -126,7 +148,7 @@ document.addEventListener('click',async e=>{
       case'phone':return openSheet(`<h3>رقم واتساب</h3><p style="color:var(--muted);font-size:13px;margin:0 0 10px">اختياري. إن كتبته يراه أعضاء مجموعاتك فقط، ليرسلوا لك تذكيراً على واتساب. اكتبه مع رمز الدولة، مثل 9647701234567.</p><div class="stepper"><input class="gin" id="gPhone" inputmode="tel" style="direction:ltr" value="${gesc(store.get('gphone',''))}" placeholder="9647XXXXXXXXX"><button class="sbtn" data-g="phonesave">حفظ</button></div>`);
       case'phonesave':{store.set('gphone',(($('#gPhone')||{}).value||'').replace(/\D/g,''));closeSheet();gPush();toast('تم الحفظ');return}
       case'copycode':return copy(a);
-      case'nudge':await BK.nudge(G.cur.id,a,gToday(),G.user.name);G.sent[G.cur.id+a]=1;toast('أُرسل التذكير');return renderGroups();
+      case'nudge':await BK.nudge(G.cur.id,a,gToday(),G.user.name);G.sent[G.cur.id+a]=1;if(BK.push)BK.push(G.cur.id,a).catch(()=>{});toast('أُرسل التذكير');return renderGroups();
       case'leave':if(G.confirmLeave!==a){G.confirmLeave=a;renderGroups();setTimeout(()=>{G.confirmLeave=null},4000);return}
         G.confirmLeave=null;await BK.leave(a);G.cur=null;G.ui='list';gUnsub('st');gUnsub('nd');toast('غادرت المجموعة');return renderGroups();
     }

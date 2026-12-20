@@ -7,3 +7,5 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "940543616429",
   appId: "1:940543616429:web:d951ea654d420afb20ad24"
 };
+/* عنوان خادم الإشعارات (Cloudflare Worker). يُملأ بعد إنشائه. */
+window.PUSH_URL = "";
