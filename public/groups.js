@@ -14,7 +14,15 @@ function realBackend(){
   const mk=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
   return{
     onAuth:cb=>auth.onAuthStateChanged(u=>cb(u?{uid:u.uid,name:u.displayName||'مستخدم',photo:u.photoURL||''}:null)),
-    signIn:()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),
+    signIn:async()=>{
+      const C=window.Capacitor;
+      if(C&&C.isNativePlatform&&C.isNativePlatform()){
+        const r=await C.Plugins.FirebaseAuthentication.signInWithGoogle();
+        const idToken=r&&r.credential&&r.credential.idToken;if(!idToken)throw new Error('no-token');
+        return auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(idToken));
+      }
+      return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    },
     signOut:()=>auth.signOut(),
     async createGroup(name,me){
       let code;for(let i=0;i<6;i++){code=mk();if(!(await db.collection('codes').doc(code).get()).exists)break}
@@ -107,7 +115,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-g]');if(!t)return;const a=t.dataset.a;
   try{
     switch(t.dataset.g){
-      case'signin':G.err='';try{await BK.signIn()}catch(x){G.err=(x&&x.code==='auth/popup-closed-by-user')?'':'تعذّر الدخول، أعد المحاولة.';renderGroups()}return;
+      case'signin':G.err='';try{await BK.signIn()}catch(x){G.err=(x&&x.code==='auth/popup-closed-by-user')?'':'تعذّر الدخول: '+gesc((x&&(x.message||x.code))||'خطأ غير معروف');renderGroups()}return;
       case'signout':await BK.signOut();return;
       case'open':return gOpen(a);
       case'back':G.ui='list';gUnsub('st');gUnsub('nd');G.cur=null;return renderGroups();
