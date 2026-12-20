@@ -230,7 +230,13 @@ button.tline{cursor:pointer;border-bottom:1px dashed var(--gold)}
 .toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--card-b);color:#F6F1DF;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:88%;text-align:center}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.nav button{font-size:11.5px}
+.nav button{font-size:11px}
+.gme,.grow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.gav{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--tint);color:var(--active);font-weight:800;overflow:hidden}
+.gav img{width:100%;height:100%;object-fit:cover}
+.gn{flex:1;min-width:0}.gn b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gn small{color:var(--muted);font-size:12px}
+.gd{display:flex;gap:3px;direction:ltr}.gd i{width:9px;height:9px;border-radius:50%;background:var(--tint);border:1px solid var(--line)}.gd i.on{background:var(--active);border-color:var(--active)}
+.gin{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
 .pgrp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 8px 6px}
 .pgrp.cur{border-left:4px solid var(--active)}
 .ghd{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 0;border-bottom:1px dashed var(--line)}
@@ -367,6 +373,11 @@ u.m{background:transparent!important;border:2px solid var(--active)}
     <div class="body" id="tasbihBody" style="overflow-y:auto"></div>
   </section>
 
+  <section class="screen" id="s-groups" hidden>
+    <div class="top"><span style="width:40px"></span><h1>المجموعات<span class="sub">صلّوا معاً</span></h1><span style="width:40px"></span></div>
+    <div class="body" id="groupsBody"></div>
+  </section>
+
   <section class="screen" id="s-more" hidden>
     <div class="top"><span style="width:40px"></span><h1>المزيد</h1><span style="width:40px"></span></div>
     <div class="body" id="moreBody"></div>
@@ -377,6 +388,7 @@ u.m{background:transparent!important;border:2px solid var(--active)}
     
     <button data-go="nahj"><svg class="ic"><use href="#i-book"/></svg>نهج البلاغة</button>
     <button data-go="tasbih"><svg class="ic"><use href="#i-beads"/></svg>التسبيح</button>
+    <button data-go="groups"><svg class="ic"><use href="#i-mosque"/></svg>المجموعات</button>
     <button data-go="more"><svg class="ic"><use href="#i-grid"/></svg>المزيد</button>
   </nav>
 
@@ -387,6 +399,10 @@ u.m{background:transparent!important;border:2px solid var(--active)}
   <div class="toast" id="toast" hidden></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 document.documentElement.dir='rtl';document.documentElement.lang='ar';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -682,9 +698,9 @@ function tapTasbih(){
 /* ================= التنقل والأحداث ================= */
 let cur='home';
 function go(s){
-  cur=s;['home','quran','nahj','tasbih','more'].forEach(k=>$('#s-'+k).hidden=k!==s);
+  cur=s;['home','quran','nahj','tasbih','groups','more'].forEach(k=>$('#s-'+k).hidden=k!==s);
   $$('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===s)); $$('.nav button').forEach(b=>{if(b.dataset.go===s)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  if(s==='home')renderHome(true);if(s==='quran')renderQuran();if(s==='nahj')renderNahj();if(s==='tasbih')renderTasbihShell();if(s==='more')renderMore();
+  if(s==='home')renderHome(true);if(s==='quran')renderQuran();if(s==='nahj')renderNahj();if(s==='tasbih')renderTasbihShell();if(s==='more')renderMore();if(s==='groups')renderGroups();
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-v],[data-close]');if(!t)return;
@@ -1033,3 +1049,4 @@ syncInit();
 renderHome(true);
 setInterval(()=>{if(cur==='home')tickHome();else{HS=homeState();const bells=store.get('bells',{});for(const[k,n]of PR){const id=k+Math.floor(HS.T[k]/864e5);if(bells[k]&&HS.now>=HS.T[k]&&HS.now<HS.T[k]+3000&&!fired[id]){fired[id]=1;toast('حان الآن وقت صلاة '+n);beep()}}}},1000);
 </script>
+<script src="groups.js"></script>
