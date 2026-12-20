@@ -10,3 +10,10 @@ grep -c "uses-permission" "$M"
 V=android/variables.gradle
 grep -q rgcfaIncludeGoogle "$V" || sed -i '0,/^ext {/s//ext {\n    rgcfaIncludeGoogle = true/' "$V"
 grep -n rgcfaIncludeGoogle "$V"
+
+# توقيع ثابت صريح (نفس البصمة المسجلة في Firebase) بدل مفتاح عشوائي في كل بناء
+G=android/app/build.gradle
+if ! grep -q "keystore/debug.keystore" "$G"; then
+  sed -i '0,/^android {/s//android {\n    signingConfigs {\n        debug {\n            storeFile file("..\/..\/keystore\/debug.keystore")\n            storeType "pkcs12"\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }/' "$G"
+fi
+sed -n 1,16p "$G"
