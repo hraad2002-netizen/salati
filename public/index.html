@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صلاتي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="نموذج تفاعلي لتطبيق إسلامي بالعربية. يشمل التقويم الهجري والمناسبات، الأدعية والزيارات، ختمة القرآن، قضاء الصلوات، إحصائيات وشارات. نموذج تفاعلي لتطبيق إسلامي بالعربية (من اليمين لليسار) بأربع شاشات: أوقات الصلاة مع العد التنازلي واتجاه القبلة، وونهج البلاغة بنصه الكامل (خطب ورسائل وحكم)، وتتبع إتمام الصلوات مع أيام الاستمرار، وعداد التسبيح مع تسبيح الزهراء. تصميم أخضر وذهبي على خلفية فاتحة أو داكنة. يشبه تطبيقات الأذان والمسبحة الإلكترونية.">
+<meta name="claude:search" content="نموذج تفاعلي لتطبيق إسلامي بالعربية. يشمل التقويم الهجري والمناسبات، الأدعية والزيارات، ختمة القرآن، قضاء الصلوات، إحصائيات وشارات. نموذج تفاعلي لتطبيق إسلامي بالعربية (من اليمين لليسار) بأربع شاشات: أوقات الصلاة مع العد التنازلي ووونهج البلاغة بنصه الكامل (خطب ورسائل وحكم)، وتتبع إتمام الصلوات مع أيام الاستمرار، وعداد التسبيح مع تسبيح الزهراء. تصميم أخضر وذهبي على خلفية فاتحة أو داكنة. يشبه تطبيقات الأذان والمسبحة الإلكترونية.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 /* Layout: a phone-sized app shell, four tabs along the bottom, RTL throughout.
@@ -420,7 +420,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
 /* ================= أوقات الصلاة ================= */
 const TZ=3;
-const CITIES=[{n:'بغداد',lat:33.3152,lng:44.3661},{n:'النجف',lat:32.0,lng:44.336},{n:'كربلاء',lat:32.616,lng:44.024},{n:'البصرة',lat:30.508,lng:47.783},{n:'الموصل',lat:36.34,lng:43.13},{n:'أربيل',lat:36.19,lng:44.01},{n:'سامراء',lat:34.198,lng:43.874},{n:'الحلة',lat:32.4637,lng:44.4196},{n:'الكوفة',lat:32.0283,lng:44.4015},{n:'الكاظمية',lat:33.3796,lng:44.3427},{n:'الناصرية',lat:31.0439,lng:46.2572},{n:'العمارة',lat:31.8356,lng:47.1447},{n:'الديوانية',lat:31.9929,lng:44.9259},{n:'السماوة',lat:31.3181,lng:45.2872},{n:'الكوت',lat:32.5128,lng:45.8182},{n:'كركوك',lat:35.4681,lng:44.3922},{n:'السليمانية',lat:35.5575,lng:45.4351},{n:'دهوك',lat:36.8669,lng:42.9503},{n:'تكريت',lat:34.6071,lng:43.6782},{n:'الرمادي',lat:33.4258,lng:43.3009},{n:'الفلوجة',lat:33.349,lng:43.786},{n:'بعقوبة',lat:33.7466,lng:44.6437},{n:'مشهد',lat:36.2605,lng:59.6168},{n:'قم',lat:34.6401,lng:50.8764},{n:'طهران',lat:35.6892,lng:51.389},{n:'دمشق',lat:33.5138,lng:36.2765},{n:'بيروت',lat:33.8938,lng:35.5018},{n:'الكويت',lat:29.3759,lng:47.9774},{n:'المنامة',lat:26.2285,lng:50.586},{n:'الرياض',lat:24.7136,lng:46.6753},{n:'مكة المكرمة',lat:21.3891,lng:39.8579},{n:'المدينة المنورة',lat:24.5247,lng:39.5692},{n:'دبي',lat:25.2048,lng:55.2708},{n:'عمّان',lat:31.9454,lng:35.9284},{n:'القاهرة',lat:30.0444,lng:31.2357},{n:'إسطنبول',lat:41.0082,lng:28.9784},{n:'لندن',lat:51.5074,lng:-0.1278}];
+const CITIES=[{n:'بغداد',lat:33.3152,lng:44.3661},{n:'النجف',lat:32.0,lng:44.336},{n:'كربلاء',lat:32.616,lng:44.024},{n:'البصرة',lat:30.508,lng:47.783},{n:'الموصل',lat:36.34,lng:43.13},{n:'أربيل',lat:36.19,lng:44.01},{n:'سامراء',lat:34.198,lng:43.874},{n:'الحلة',lat:32.4637,lng:44.4196},{n:'الكوفة',lat:32.0283,lng:44.4015},{n:'الكاظمية',lat:33.3796,lng:44.3427},{n:'الناصرية',lat:31.0439,lng:46.2572},{n:'العمارة',lat:31.8356,lng:47.1447},{n:'الديوانية',lat:31.9929,lng:44.9259},{n:'السماوة',lat:31.3181,lng:45.2872},{n:'الكوت',lat:32.5128,lng:45.8182},{n:'كركوك',lat:35.4681,lng:44.3922},{n:'السليمانية',lat:35.5575,lng:45.4351},{n:'دهوك',lat:36.8669,lng:42.9503},{n:'تكريت',lat:34.6071,lng:43.6782},{n:'الرمادي',lat:33.4258,lng:43.3009},{n:'الفلوجة',lat:33.349,lng:43.786},{n:'بعقوبة',lat:33.7466,lng:44.6437},{n:'مشهد',lat:36.2605,lng:59.6168},{n:'قم',lat:34.6401,lng:50.8764},{n:'طهران',lat:35.6892,lng:51.389},{n:'دمشق',lat:33.5138,lng:36.2765},{n:'بيروت',lat:33.8938,lng:35.5018},{n:'الكويت',lat:29.3759,lng:47.9774},{n:'المنامة',lat:26.2285,lng:50.586},{n:'الرياض',lat:24.7136,lng:46.6753},{n:'مكة المكرمة',lat:21.3891,lng:39.8579},{n:'المدينة المنورة',lat:24.5247,lng:39.5692},{n:'دبي',lat:25.2048,lng:55.2708},{n:'عمّان',lat:31.9454,lng:35.9284},{n:'القاهرة',lat:30.0444,lng:31.2357},{n:'إسطنبول',lat:41.0082,lng:28.9784},{n:'لندن',lat:51.5074,lng:-0.1278},{n:'كربلاء: العتبة الحسينية',lat:32.6166,lng:44.0324},{n:'كربلاء: العتبة العباسية',lat:32.6188,lng:44.0342},{n:'الكاظمية: الحرم الكاظمي',lat:33.3801,lng:44.3418}];
 const METHODS={jafari:{l:'الجعفري (الفجر ١٦° والعشاء ١٤°)',f:16,m:4,i:14},mwl:{l:'رابطة العالم الإسلامي (الفجر ١٨° والعشاء ١٧°)',f:18,m:0.833,i:17}};
 const PR=[['fajr','الفجر','moon'],['dhuhr','الظهر','sun'],['asr','العصر','sunlow'],['maghrib','المغرب','sunset'],['isha','العشاء','moon']];
 const rad=Math.PI/180,dsin=d=>Math.sin(d*rad),dcos=d=>Math.cos(d*rad),dtan=d=>Math.tan(d*rad);
@@ -428,7 +428,8 @@ const dasin=x=>Math.asin(x)/rad,dacos=x=>Math.acos(x)/rad,datan2=(y,x)=>Math.ata
 const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
 function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){const D=jd-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),L=fix(q+1.915*dsin(g)+0.02*dsin(2*g),360),e=23.439-0.00000036*D;const RA=fix(datan2(dcos(e)*dsin(L),dcos(L))/15,24);return{decl:dasin(dsin(e)*dsin(L)),eqt:q/15-RA}}
-function compute(y,m,d,c,M){
+function compute(y,m,d,c,M){const o=compute0(y,m,d,c,M),a=store.get('adj',{});for(const k in a)if(a[k]&&o[k]!=null)o[k]+=a[k]*6e4;return o}
+function compute0(y,m,d,c,M){
   const lat=c.lat,lng=c.lng,jd=julian(y,m+1,d)-lng/360,sp=t=>sunPos(jd+t/24),noon=t=>fix(12-sp(t).eqt,24);
   const ang=(a,t,ccw)=>{const s=sp(t),x=(-dsin(a)-dsin(s.decl)*dsin(lat))/(dcos(s.decl)*dcos(lat)),h=dacos(Math.max(-1,Math.min(1,x)))/15;return noon(t)+(ccw?-h:h)};
   const asr=(f,t)=>{const s=sp(t);return ang(-dacot(f+dtan(Math.abs(lat-s.decl))),t,false)};
@@ -467,7 +468,30 @@ function streakInfo(){
   for(const k of keys){run=(prev&&Date.parse(k)-Date.parse(prev)===864e5)?run+1:1;best=Math.max(best,run);prev=k}
   return{s,best,total:Object.values(P).reduce((a,v)=>a+v.length,0)};
 }
-function togglePrayer(key,k){const P=prayedAll(),a=P[key]||[],i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);if(a.length)P[key]=a;else delete P[key];store.set('prayed',P)}
+function togglePrayer(key,k){const P=prayedAll(),a=P[key]||[],i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);if(a.length)P[key]=a;else delete P[key];store.set('prayed',P);qaReconcile(key,k,i<0)}
+/* ---------- تسجيل الصلوات الفائتة في القضاء تلقائياً ---------- */
+const dkAdd=(k,n)=>{const d=new Date(Date.parse(k)+n*864e5);return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())};
+function qaTrack(){
+  const tf=store.get('trackfrom',null);
+  if(!tf){store.set('trackfrom',dayKey(0));store.set('qchecked',dayKey(-1));return}
+  const y=dayKey(-1),last=store.get('qchecked',y);if(last>=y)return;
+  let start=dkAdd(last,1);if(start<tf)start=tf;const lim=dkAdd(y,-6);if(start<lim)start=lim;
+  const P=prayedAll(),M=store.get('missed',{}),q=qada();let n=0;
+  for(let d=start;d<=y;d=dkAdd(d,1)){
+    const done=P[d]||[],miss=PR.map(p=>p[0]).filter(k=>!done.includes(k));
+    if(miss.length){M[d]=miss;miss.forEach(k=>{q[k]+=1});n+=miss.length}
+  }
+  store.set('missed',M);store.set('qada',q);store.set('qchecked',y);
+  if(n)setTimeout(()=>toast('سُجّلت '+AR(n)+' صلاة فائتة في القضاء، أدِّها قضاءً بإذن الله'),700);
+}
+function qaReconcile(key,k,nowDone){
+  const tf=store.get('trackfrom',null),last=store.get('qchecked',null);
+  if(!tf||!last||key<tf||key>last)return;
+  const M=store.get('missed',{}),q=qada(),a=M[key]||[],i=a.indexOf(k);
+  if(nowDone&&i>=0){a.splice(i,1);q[k]=Math.max(0,q[k]-1)}else if(!nowDone&&i<0){a.push(k);q[k]+=1}else return;
+  if(a.length)M[key]=a;else delete M[key];
+  store.set('missed',M);store.set('qada',q);
+}
 function canMark(key,k){if(key!==dayKey(0)||(prayedAll()[key]||[]).includes(k))return true;const s=homeState();return s.now>=s.T[k]}
 function renderHome(force){
   HS=homeState();
@@ -502,7 +526,7 @@ function renderHome(force){
     <span class="tm">${fmt(HS.T[k])}</span></button>
     <button class="ibtn${bells[k]?' on':''}" data-bell="${k}" aria-label="تنبيه ${n}" aria-pressed="${!!bells[k]}">${ic('bell')}</button></div>`}).join('')}
   ${occBanner()}
-  <div class="wis"><p>حكمة اليوم: «${w.text}»<small>— نهج البلاغة</small></p><button class="pill" id="btnQibla">${ic('compass','width:18px;height:18px')}اتجاه القبلة</button></div>`;
+  <div class="wis"><p>حكمة اليوم: «${w.text}»<small>— نهج البلاغة</small></p></div>`;
 }
 function daySheet(key){
   const a=prayedAll()[key]||[],off=Math.round((Date.parse(key)-Date.parse(dayKey(0)))/864e5);
@@ -510,24 +534,19 @@ function daySheet(key){
   openSheet(`<h3>صلوات ${lbl}</h3><p style="margin:-6px 0 12px;color:var(--muted);font-size:13px">اضغط على الصلاة لتحديدها كمتممة${off<0?'. يمكنك تعديل الأيام السابقة إن نسيت تسجيلها':''}.</p><div style="display:flex;flex-direction:column;gap:8px">${PR.map(([k,n])=>{const dn=a.includes(k);return`<button class="pickrow${dn?' done':''}" data-dayset="${key}|${k}" aria-pressed="${dn}"><span class="chk">${ic('check','width:18px;height:18px;stroke-width:2.8')}</span><span>${n}</span></button>`}).join('')}</div>`);
 }
 function tickHome(){
+  qaTrack();
   const s=homeState();if(!HS||s.next!==HS.next||s.cur!==HS.cur){renderHome(true)}else{HS=s;const e=$('#cd');if(e)e.textContent=hms(s.nextT-s.now)}
   const bells=store.get('bells',{});
   for(const[k,n]of PR){const id=k+Math.floor(s.T[k]/864e5);if(bells[k]&&s.now>=s.T[k]&&s.now<s.T[k]+3000&&!fired[id]){fired[id]=1;toast('حان الآن وقت صلاة '+n);beep()}}
 }
 let AC;function beep(t){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq=[[[660,0,.5]],[[880,0,.35],[660,.3,.6]],[[523,0,.3],[659,.3,.3],[784,.6,.6]]][t!==undefined?t:store.get('tone',0)]||[[660,0,.5]];for(const[f,st,d]of seq){const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+st;o.frequency.value=f;g.gain.setValueAtTime(.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d)}}catch(e){}}
-function qiblaBearing(c){const p1=c.lat*rad,p2=21.4225*rad,dl=(39.8262-c.lng)*rad;return(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/rad+360)%360}
 function openSheet(html){$('#sheet').innerHTML=html;$('#sheetWrap').hidden=false}
 function closeSheet(){$('#sheetWrap').hidden=true}
-function qiblaSheet(){const b=qiblaBearing(city());
-  openSheet(`<h3>اتجاه القبلة من ${city().n}</h3><div class="dial"><svg viewBox="0 0 220 220" width="230" height="230" role="img" aria-label="اتجاه القبلة ${Math.round(b)} درجة من الشمال">
-  <circle cx="110" cy="110" r="100" fill="var(--tint)" stroke="var(--gold)" stroke-width="2"/><circle cx="110" cy="110" r="84" fill="none" stroke="var(--line)"/>
-  ${[0,90,180,270].map((a,i)=>`<text x="${110+92*Math.sin(a*rad)}" y="${114-92*Math.cos(a*rad)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)" style="font-family:Cairo,sans-serif">${['ش','ق','ج','غ'][i]}</text>`).join('')}
-  <g transform="rotate(${b} 110 110)"><path d="M110 30l11 52h-22z" fill="var(--gold)"/><rect x="107" y="82" width="6" height="52" rx="3" fill="var(--active)"/><rect x="99" y="14" width="22" height="22" rx="4" fill="var(--card-b)" stroke="var(--gold)"/></g><circle cx="110" cy="110" r="7" fill="var(--card-b)"/></svg></div>
-  <p style="text-align:center;font-weight:700;font-size:17px;margin:0">${AR(Math.round(b))}° من الشمال باتجاه عقارب الساعة</p>
-  <p style="text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0">وجّه أعلى الهاتف نحو الشمال الحقيقي ثم استدر بهذه الزاوية. الاتجاه محسوب رياضياً لموقع المدينة المختارة.</p>`)}
 function settingsSheet(){const ci=store.get('city',0),mk=store.get('method','jafari');
   openSheet(`<h3>إعدادات أوقات الصلاة</h3><h4>المدينة</h4><div class="opts">${CITIES.map((c,i)=>`<button class="chip" data-city="${i}" aria-pressed="${i===ci}">${c.n}</button>`).join('')}</div>
   <h4>طريقة الحساب</h4><div class="opts" style="flex-direction:column;align-items:stretch">${Object.entries(METHODS).map(([k,v])=>`<button class="chip" style="text-align:start;border-radius:14px" data-method="${k}" aria-pressed="${k===mk}">${v.l}</button>`).join('')}</div>
+  <h4>ضبط الدقائق لمطابقة تقويم العتبة أو مكتب المرجع</h4><p style="color:var(--muted);font-size:12.5px;margin:0 0 8px">إن اختلف وقت صلاة عن تقويمك المعتمد بدقيقة أو دقيقتين، عدّله هنا. يتحدّث الوقت والتنبيهات فوراً.</p>
+  ${(()=>{const a=store.get('adj',{});return PR.map(([k,n])=>`<div class="qrow"><b>${n}</b><span class="qn" style="direction:ltr">${(a[k]||0)>0?'+':''}${a[k]||0}</span><button class="ibtn" style="border:1px solid var(--line)" data-adj="${k}|-1" aria-label="تقديم ${n} دقيقة">−</button><button class="ibtn" style="border:1px solid var(--line)" data-adj="${k}|1" aria-label="تأخير ${n} دقيقة">+</button></div>`).join('')+`<button class="chip" data-adjreset="1">إعادة الضبط</button>`})()}
   <h4>المظهر</h4><div class="opts"><button class="chip" data-theme-set="light">فاتح</button><button class="chip" data-theme-set="dark">داكن</button><button class="chip" data-theme-set="auto">تلقائي</button></div>${extraSettings()}`)}
 
 /* ================= القرآن ================= */
@@ -587,7 +606,7 @@ function applyZoom(){const b=$('#pgbox');b.classList.toggle('z',RZ>1);b.style.se
 function applyNight(){const n=isNight(),r=$('#reader');r.classList.toggle('night',n);const b=$('[data-night]',r);if(b)b.classList.toggle('on',n)}
 
 /* ================= نهج البلاغة ================= */
-const WISDOM=[[1, "كن في الفتنة كابن اللبون : لا ظهر فيركب، ولا ضرع فيحلب"], [8, "إذا أقبلت الدنيا على أحد أعارته محاسن غيره. وإذا أدبرت عنه سلبته محاسن نفسه"], [13, "من ضيعه الأقرب أتيح له الأبعد"], [22, "من أبطأ به عمله لم يسرع به نسبه"], [29, "الحذر الحذر، فوالله لقد ستر حتى كأنه قد غفر"], [41, "قلب الأحمق في فيه، ولسان العاقل في قلبه، ومعناهما واحد"], [48, "الظفر بالحزم. والحزم بإجالة الرأي. والرأي بتحصين الأسرار"], [54, "لا غنى كالعقل. ولا فقر كالجهل. ولا ميراث كالأدب ولا ظهير كالمشاورة"], [66, "فوت الحاجة أهون من طلبها إلى غير أهلها"], [76, "إن الأمور إذا اشتبهت اعتبر آخرها بأولها"], [89, "الفقيه كل الفقيه من لم يقنط الناس من رحمة الله، ولم يؤيسهم من روح الله ، ولم يؤمنهم من مكر الله"], [97, "إعقلوا الخبر إذا سمعتموه عقل رعاية لا عقل رواية فإن رواة العلم كثير ورعاته قليل"], [106, "رب عالم قد قتله جهله وعلمه معه لا ينفعه"], [117, "مثل الدنيا كمثل الحية لين مسها والسم الناقع في جوفها. يهوي إليها الغر الجاهل ويحذرها ذو اللب العاقل"], [130, "إن لله ملكا ينادي في كل يوم: لدوا للموت ، واجمعوا للفناء، وابنوا للخراب"], [139, "قلة العيال أحد اليسارين والتودد نصف العقل"], [151, "الراضي بفعل قوم كالداخل فيه معهم، وعلى كل داخل في باطل إثمان إثم العمل به وإثم الرضى به"], [158, "من استبد برأيه هلك، ومن شاور الرجال شاركها في عقولها."], [170, "من استقبل وجوه الآراء عرف مواقع الخطأ"], [179, "لا خير في الصمت عن الحكم كما أنه لا خير في القول بالجهل"], [194, "إن مع كل إنسان ملكين يحفظانه، فإذا جاء القدر خليا بينه وبينه، وإن الأجل جنة حصينة"], [205, "عجب المرء بنفسه أحد حساد عقله"], [214, "بئس الزاد إلى المعاد العدوان على العباد"], [223, "شاركوا الذي قد أقبل عليه الرزق فإنه أخلق للغنى وأجدر بإقبال الحظ عليه"], [235, "اتق الله بعض التقى وإن قل، واجعل بينك وبين الله سترا وإن رق"], [244, "مرارة الدنيا حلاوة الآخرة، وحلاوة الدنيا مرارة الآخرة"], [265, "صاحب السلطان كراكب الأسد يغبط بموقعه وهو أعلم بموضعه"], [274, "لو قد استوت قدماي من هذه المداحض لغيرت أشياء"], [284, "بينكم وبين الموعظة حجاب من الغرة"], [292, "لو لم يتوعد الله على معصيته لكان يجب أن لا يعصى شكرا لنعمه"], [303, "رسولك ترجمان عقلك، وكتابك أبلغ ما ينطق عنك"], [311, "اتقوا ظنون المؤمنين فإن الله تعالى جعل الحق على ألسنتهم"], [317, "ألق دواتك، وأطل جلفة قلمك ، وفرج بين السطور وقرمط بين الحروف فإن ذلك أجدر بصباحة الخط"], [327, "إن حزننا عليه على قدر سرورهم به، إلا أنهم نقصوا بغيضا ونقصنا حبيبا"], [333, "إن الله سبحانه جعل الطاعة غنيمة الأكياس عند تفريط العجزة"], [340, "صواب الرأي بالدول يقبل بإقبالها ويذهب بذهابها"], [347, "أشد الذنوب ما استهان به صاحبه"], [354, "أطلعت الورق رؤوسها إن البناء يصف لك الغنى"], [365, "العلم مقرون بالعمل فمن علم عمل. والعلم يهتف بالعمل فإن أجابه وإلا ارتحل عنه"], [384, "من هوان الدنيا على الله أنه لا يعصى إلا فيها ولا ينال ما عنده إلا بتركها"], [397, "من أومأ إلى متفاوت خذلته الحيل"], [407, "من صبر صبر الأحرار وإلا سلا سلو الاغمار"], [420, "لا ينبغي للعبد أن يثق بخصلتين: العافية والغنى، بينا تراه معافى إذ سقم، وبينا تراه غنيا إذ افتقر"], [437, "قليل مدوم عليه خير من كثير مملول منه"], [442, "من كرمت عليه نفسه هانت عليه شهواته"]];
+const WISDOM=[[1, "كن في الفتنة كابن اللبون، لا ظهر فيركب، ولا ضرع فيحلب."], [9, "إذا أقبلت الدنيا على أحد أعارته محاسن غيره، وإذا أدبرت عنه سلبته محاسن نفسه."], [14, "من ضيعه الأقرب أتيح له الأبعد."], [23, "من أبطأ به عمله لم يسرع به نسبه."], [30, "الحذر الحذر! فوالله لقد ستر، حتى كأنه قد غفر."], [48, "الظفر بالحزم، والحزم بإجالة الرأي، والرأي بتحصين الأسرار."], [54, "لا غنى كالعقل، ولا فقر كالجهل، ولا ميراث كالأدب، ولا ظهير كالمشاورة."], [66, "فوت الحاجة أهون من طلبها إلى غير أهلها."], [76, "إن الأمور إذا اشتبهت اعتبر آخرها بأولها."], [90, "الفقيه كل الفقيه من لم يقنط الناس من رحمة الله، ولم يؤيسهم من روح الله، ولم يؤمنهم من مكر الله."], [98, "اعقلوا الخبر إذا سمعتموه عقل رعاية لا عقل رواية، فإن رواة العلم كثير، ورعاته قليل."], [107, "رب عالم قد قتله جهله، وعلمه معه لا ينفعه."], [119, "مثل الدنيا كمثل الحية: لين مسها، والسم الناقع في جوفها، يهوي إليها الغر الجاهل، ويحذرها ذو اللب العاقل!"], [132, "إن لله ملكا ينادي في كل يوم: لدوا للموت، واجمعوا للفناء، وابنوا للخراب."], [154, "الراضي بفعل قوم كالداخل فيه معهم، وعلى كل داخل في باطل إثمان: إثم العمل به، وإثم الرضى به."], [161, "من استبد برأيه هلك، ومن شاور الرجال شاركها في عقولها،"], [173, "من استقبل وجوه الآراء عرف مواقع الخطإ."], [182, "لا خير في الصمت عن الحكم، كما أنه لا خير في القول بالجهل."], [201, "إن مع كل إنسان ملكين يحفظانه، فإذا جاء القدر خليا بينه وبينه، وإن الأجل جنة حصينة."], [212, "عجب المرء بنفسه أحد حساد عقله."], [221, "بئس الزاد إلى المعاد العدوان على العباد."], [230, "شاركوا الذي قد أقبل عليه الرزق، فإنه أخلق للغنى، وأجدر بإقبال الحظ عليه."], [242, "اتق الله بعض التقى وإن قل، واجعل بينك وبين الله سترا وإن رق."], [251, "مرارة الدنيا حلاوة الآخرة، وحلاوة الدنيا مرارة الآخرة."], [263, "صاحب السلطان كراكب الأسد: يغبط بموقعه، وهو أعلم بموضعه."], [272, "لو قد استوت قدماي من هذه المداحض لغيرت أشياء."], [282, "بينكم وبين الموعظة حجاب من الغرة."], [290, "لو لم يتوعد الله على معصيته لكان يجب ألا يعصى شكرا لنعمه."], [301, "رسولك ترجمان عقلك، وكتابك أبلغ ما ينطق عنك!"], [309, "اتقوا ظنون المؤمنين، فإن الله تعالى جعل الحق على ألسنتهم."], [331, "إن الله سبحانه جعل الطاعة غنيمة الأكياس عند تفريط العجزة!"], [339, "صواب الرأي بالدول: يقبل بإقبالها، ويذهب بذهابها."], [348, "أشد الذنوب ما استهان به صاحبه."], [366, "العلم مقرون بالعمل فمن علم عمل، والعلم يهتف بالعمل فإن أجابه وإلا ارتحل. عنه."], [385, "من هوان الدنيا على الله أنه لا يعصى إلا فيها، ولا ينال ما عنده إلا بتركها."], [403, "من أومأ إلى متفاوت خذلته الحيل."], [413, "من صبر صبر الأحرار، وإلا سلا سلو الأغمار."], [426, "لا ينبغي للعبد أن يثق بخصلتين: العافية، والغنى: بينا تراه معافى إذ سقم، وبينا تراه غنيا إذ افتقر."], [444, "قليل مدوم عليه خير من كثير مملول منه."], [449, "من كرمت عليه نفسه هانت عليه شهواته."]];
 const KIND={k:{n:'الخُطَب',one:'خطبة',d:'خطب أمير المؤمنين (ع) وكلامه الجاري مجراها',i:'scroll'},r:{n:'الرسائل والكتب',one:'رسالة',d:'الرسائل والعهود والوصايا',i:'pen'},h:{n:'قِصَار الحِكَم',one:'حكمة',d:'المواعظ والدروس والكلمات القصار',i:'lamp'}};
 const NCOUNT={k:240,r:79,h:471};
 const TOPICS=['الكل','الأخلاق','العدل','الزهد','الصبر','السياسة والحكم'];
@@ -711,7 +730,6 @@ document.addEventListener('click',e=>{
   if(d.go)return go(d.go);
   if('close' in d)return closeSheet();
   if(t.id==='btnSet'||t.id==='btnCity')return settingsSheet();
-  if(t.id==='btnQibla')return qiblaSheet();
   if(d.done){const ks=d.done.split('+'),key=dayKey(0),P0=prayedAll()[key]||[],has=ks.every(k=>P0.includes(k));
     const gk=P3()?({asr:'dhuhr',isha:'maghrib'}[ks[0]]||ks[0]):ks[0];
     if(!has&&!P0.includes(ks[0])&&!canMark(key,gk)){toast('لم يحن وقت صلاة '+PRN[ks[0]]+' بعد');return}
@@ -726,6 +744,8 @@ document.addEventListener('click',e=>{
   if(d.bell){const b=store.get('bells',{});b[d.bell]=!b[d.bell];store.set('bells',b);renderHome(true);toast(b[d.bell]?'تم تفعيل التنبيه (يعمل أثناء فتح التطبيق)':'تم إيقاف التنبيه');if(b[d.bell])beep();return}
   if(d.city!==undefined){store.set('city',+d.city);settingsSheet();renderHome(true);return}
   if(d.method){store.set('method',d.method);settingsSheet();renderHome(true);return}
+  if(d.adj){const[k,n]=d.adj.split('|'),a=store.get('adj',{});a[k]=Math.max(-30,Math.min(30,(a[k]||0)+ +n));store.set('adj',a);lastKey='';settingsSheet();renderHome(true);return}
+  if(d.adjreset){store.set('adj',{});lastKey='';settingsSheet();renderHome(true);toast('أُعيد الضبط');return}
   if(d.themeSet){const r=document.documentElement;if(d.themeSet==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.themeSet);store.set('night',d.themeSet==='dark'?true:d.themeSet==='light'?false:!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));return}
   /* quran */
   if(d.qtab){qTab=d.qtab;return renderQuran()}
@@ -847,7 +867,7 @@ MXV.qada=()=>{
   <div class="opts">${[1,7,30,100].map(n=>`<button class="chip" data-mx="qdays" data-a="${n}">+ ${AR(n)} ${n===1?'يوم':'أيام'}</button>`).join('')}</div>
   <div class="stepper"><span>عدد آخر</span><span style="display:flex;gap:6px"><input class="num" id="qdN" type="number" min="1" max="20000" inputmode="numeric" placeholder="الأيام"><button class="sbtn" data-mx="qdadd">إضافة</button></span></div>
   <button class="more" data-mx="qreset">${qdReset?'اضغط مرة أخرى لتأكيد التصفير':'تصفير العدادات'}</button>
-  <p class="srcnote">العدّاد لتنظيم قضائك فقط. أحكام القضاء وتفاصيلها ترجع فيها إلى رسالة مرجعك.</p>`}};
+  <p class="srcnote">أي صلاة لا تحدّدها كمتممة حتى نهاية يومها تُضاف هنا تلقائياً في اليوم التالي، وتصلك تنبيهات تذكّرك بها. وإن صلّيتها فعلاً ونسيت تحديدها، افتح ذلك اليوم من الرئيسية وحدّدها فتُحذف من القضاء. العدّاد لتنظيم قضائك فقط، وأحكام القضاء ترجع فيها إلى رسالة مرجعك.</p>`}};
 
 /* ---------- الإحصائيات والشارات ---------- */
 let stM=null;
@@ -957,6 +977,16 @@ MXV.duas=()=>{
   <p class="srcnote">النصوص من «مفاتيح الجنان» للشيخ عباس القمي (رحمه الله)، من نسخة مفتوحة الترخيص عبر مشروع OpenShiaLib. الفقرات الرمادية شروحات وتعليقات الكتاب. يُنصح بمطابقة ما تقرأه في الصلاة والزيارات مع طبعة معتمدة.</p>`:
   `<div class="nstat">${DDs==='error'?'تعذّر تحميل الأدعية. <button class="pill" data-mx="dretry">إعادة المحاولة</button>':'جارٍ تحميل الأدعية…'}</div>`};
 };
+let GH=null,GHs='idle',gCat='all';
+function loadGh(){if(GHs==='loading'||GH)return;GHs='loading';
+  fetch('ghurar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{GH=a;GHs='ok';if(mxIs('ghurar'))mxRefresh()}).catch(()=>{GHs='error';if(mxIs('ghurar'))mxRefresh()})}
+MXV.ghurar=()=>{
+  loadGh();const cats=GH?[...new Set(GH.map(x=>x.c))]:[];
+  return{t:'من غرر الحكم',s:'أمير المؤمنين علي (ع)',h:GH?`
+  <div class="chips"><button class="chip" data-mx="gcat" data-a="all" aria-pressed="${gCat==='all'}">الكل</button>${cats.map(c=>`<button class="chip" data-mx="gcat" data-a="${c}" aria-pressed="${c===gCat}">${c}</button>`).join('')}</div>
+  <div style="display:flex;flex-direction:column;gap:10px">${GH.map((x,i)=>({x,i})).filter(o=>gCat==='all'||o.x.c===gCat).map(o=>`<div class="hk"><p>«${o.x.t}»</p><div class="meta"><span>${o.x.c}</span><span class="acts"><button class="ibtn" data-mx="gcopy" data-a="${o.i}" aria-label="نسخ">${ic('copy')}</button></span></div></div>`).join('')}</div>
+  <p class="srcnote">المصدر: «غرر الحكم ودرر الكلم» للآمدي، تحقيق السيد مهدي الرجائي. مختارات قصيرة، وتُراجع مع طبعة معتمدة عند النقل.</p>`:
+  `<div class="nstat">${GHs==='error'?'تعذّر التحميل. <button class="pill" data-mx="gretry">إعادة المحاولة</button>':'جارٍ التحميل…'}</div>`}};
 MXV.dua=id=>{
   const d=DM[id]||{t:'',p:[]},sv=store.get('dsaved',[]).includes(id);
   return{t:d.t.length>26?d.t.slice(0,26)+'…':d.t,s:DCN[d.c]||'',act:`<button class="ibtn" data-mx="dfs" aria-label="حجم الخط">${ic('size')}</button><button class="ibtn" data-mx="dcopy" data-a="${id}" aria-label="نسخ">${ic('copy')}</button><button class="ibtn${sv?' on':''}" data-mx="dsave" data-a="${id}" aria-label="حفظ">${ic('mark')}</button>`,
@@ -968,6 +998,7 @@ function renderMore(){
   const k=khGet(),si=streakInfo(),qt=qTotal();
   const card=(go,icn,t,s)=>`<button class="mcard" data-mx="open" data-a="${go}"><span class="g">${ic(icn,'width:24px;height:24px')}</span><span class="t"><b>${t}</b><small>${s}</small></span>${ic('prev')}</button>`;
   $('#moreBody').innerHTML=`${occBanner()}
+  ${card('ghurar','star','من غرر الحكم','حِكَم وأقوال مختارة لأمير المؤمنين (ع) في الصلاة والتقوى والعلم والصبر وغيرها')}
   ${card('duas','lamp','الأدعية والزيارات','أدعية الأيام، كميل، العشرات، المناجيات، عاشوراء والجامعة')}
   ${card('stats','chart','الإحصائيات والشارات',`الاستمرار الحالي ${AR(si.s)} ${dayWord(si.s)} • مجموع الصلوات ${AR(si.total)}`)}
   ${card('qada','reset','قضاء الصلوات',qt?`متبقٍ ${AR(qt)} صلاة`:'سجّل صلواتك الفائتة وتابع قضاءها')}
@@ -984,7 +1015,7 @@ function extraSettings(){
 }
 
 /* ---------- المزامنة ---------- */
-const SYNC_KEYS=['prayed','qada','qadadone','khatma','khdone','nsaved2','dsaved','qpages','city','method','hoff','lastPage','tone','p3','bells'];
+const SYNC_KEYS=['adj','missed','qchecked','trackfrom','gname','prayed','qada','qadadone','khatma','khdone','nsaved2','dsaved','qpages','city','method','hoff','lastPage','tone','p3','bells'];
 const SY={doc:null,applying:false};
 const syncTs=()=>store.get('sy_ts',{});
 const _set=store.set.bind(store);
@@ -1016,6 +1047,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-mx]');if(!t)return;const a=t.dataset.a,act=t.dataset.mx;
   switch(act){
     case'back':return mxBack();
+    case'gcat':gCat=a;return mxRefresh();
+    case'gretry':GHs='idle';return mxRefresh();
+    case'gcopy':{const t='«'+GH[+a].t+'»\n— أمير المؤمنين علي (ع)، غرر الحكم';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ'),()=>toast('تعذّر النسخ'));return}
     case'open':if(a==='cal')calBase=monthStart(Date.now());if(a==='stats')stM=null;return mxOpen(a);
     case'cm':{const dir=+a;if(dir>0){calBase=calBase+(hij(calBase+29*864e5).d===1?29:30)*864e5}else calBase=monthStart(calBase-864e5);return mxRefresh()}
     case'ctoday':calBase=monthStart(Date.now());return mxRefresh();
@@ -1048,9 +1082,10 @@ document.addEventListener('click',e=>{if(e.target.closest('#btnSet2'))settingsSh
 document.addEventListener('input',e=>{if(e.target.id==='dSearch'){dQ=e.target.value;const l=$('#dList');if(l)l.innerHTML=dList()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheetWrap').hidden&&$('#reader').hidden&&$('#nreader').hidden&&!OVL().hidden)mxBack()});
 syncInit();
+qaTrack();
 
 renderHome(true);
-setInterval(()=>{if(cur==='home')tickHome();else{HS=homeState();const bells=store.get('bells',{});for(const[k,n]of PR){const id=k+Math.floor(HS.T[k]/864e5);if(bells[k]&&HS.now>=HS.T[k]&&HS.now<HS.T[k]+3000&&!fired[id]){fired[id]=1;toast('حان الآن وقت صلاة '+n);beep()}}}},1000);
+setInterval(()=>{if(cur==='home')tickHome();else{qaTrack();HS=homeState();const bells=store.get('bells',{});for(const[k,n]of PR){const id=k+Math.floor(HS.T[k]/864e5);if(bells[k]&&HS.now>=HS.T[k]&&HS.now<HS.T[k]+3000&&!fired[id]){fired[id]=1;toast('حان الآن وقت صلاة '+n);beep()}}}},1000);
 </script>
 <script src="groups.js"></script>
 <script src="native.js"></script>

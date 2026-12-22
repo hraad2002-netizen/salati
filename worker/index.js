@@ -108,7 +108,7 @@ async function handle(req, env) {
   const token = (((await t.json()).fields || {}).token || {}).stringValue;
   if (!token) return json({ ok: false, error: 'no-token' });
 
-  const name = String(me.name || 'أحد أفراد مجموعتك').slice(0, 40);
+  const name = String((b && typeof b.name === 'string' && b.name.trim()) || me.name || 'أحد أفراد مجموعتك').replace(/\s+/g, ' ').trim().slice(0, 40);
   const r = await fetch('https://fcm.googleapis.com/v1/projects/' + P + '/messages:send', {
     method: 'POST', headers: H,
     body: JSON.stringify({ message: {
