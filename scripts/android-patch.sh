@@ -17,3 +17,6 @@ if ! grep -q "keystore/debug.keystore" "$G"; then
   sed -i '0,/^android {/s//android {\n    signingConfigs {\n        debug {\n            storeFile file("..\/..\/keystore\/debug.keystore")\n            storeType "pkcs12"\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }/' "$G"
 fi
 sed -n 1,16p "$G"
+
+# صوت الأذان: يُنسخ إن وُجد الملف adhan/adhan.mp3 في المستودع
+if [ -f adhan/adhan.mp3 ]; then mkdir -p android/app/src/main/res/raw && cp adhan/adhan.mp3 android/app/src/main/res/raw/adhan.mp3 && echo "adhan bundled"; else echo "no adhan.mp3"; fi

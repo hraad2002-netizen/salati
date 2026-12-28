@@ -27,6 +27,7 @@
       let p=await LN.checkPermissions();
       if(p.display!=='granted'){p=await LN.requestPermissions();if(p.display!=='granted'){busy=false;return}}
       try{await LN.createChannel({id:'prayer',name:'أوقات الصلاة',description:'تنبيه عند دخول وقت الصلاة',importance:5,visibility:1,vibration:true})}catch(e){}
+      try{await LN.createChannel({id:'adhan',name:'الأذان',description:'أذان عند دخول وقت الصلاة',importance:5,visibility:1,vibration:true,sound:'adhan.mp3'})}catch(e){}
       try{await LN.createChannel({id:'qada',name:'تذكير الصلاة والقضاء',description:'تذكير بالصلاة التي لم تُؤدَّ وبالقضاء',importance:4,visibility:1,vibration:true})}catch(e){}
       const pend=await LN.getPending();
       if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
@@ -41,7 +42,7 @@
           const id=dn*100+gi*10,full=ms.every(x=>done.includes(x)),at=T[k],end=END[k];
           if(i>=0){
             const q=k==='fajr'&&dn%2?FAJR_M:MOTIV[(dn+gi)%MOTIV.length];
-            add(id+1,at,'حان وقت صلاة '+name,q);
+            add(id+1,at,'حان وقت صلاة '+name,q,store.get('adhan',false)?'adhan':'prayer');
             if(!full){
               if(end-at>60*6e4)add(id+2,at+25*6e4,'هل صلّيت '+name+'؟',NUDGE[(dn+gi)%NUDGE.length],'qada');
               if(end-20*6e4>at+40*6e4)add(id+3,end-20*6e4,'اقترب انتهاء وقت '+name,'بقي نحو عشرين دقيقة، صلِّها الآن قبل أن تفوتك','qada');
@@ -55,7 +56,7 @@
     busy=false;if(again){again=false;schedule()}
   }
   let st;const soon=()=>{clearTimeout(st);st=setTimeout(schedule,1200)};
-  const _s=store.set;store.set=function(k,v){_s.call(store,k,v);if(['bells','city','method','p3','prayed','trackfrom','adj'].includes(k))soon()};
+  const _s=store.set;store.set=function(k,v){_s.call(store,k,v);if(['bells','city','method','p3','prayed','trackfrom','adj','adhan'].includes(k))soon()};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});
   if(AP){
     AP.addListener('resume',soon);
