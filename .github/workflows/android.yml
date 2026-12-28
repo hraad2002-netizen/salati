@@ -22,6 +22,7 @@ jobs:
       - run: npx cap add android
       - run: bash scripts/android-patch.sh
       - run: npx @capacitor/assets generate --android --iconBackgroundColor '#0F3D2E' --iconBackgroundColorDark '#0F3D2E' --splashBackgroundColor '#0F3D2E' --splashBackgroundColorDark '#0F3D2E'
+      - run: bash scripts/install-icon.sh
       - name: إعدادات Firebase والتوقيع الثابت
         run: |
           mkdir -p ~/.android
