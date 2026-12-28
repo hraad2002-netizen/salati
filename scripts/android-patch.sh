@@ -20,3 +20,10 @@ sed -n 1,16p "$G"
 
 # صوت الأذان: يُنسخ إن وُجد الملف adhan/adhan.mp3 في المستودع
 if [ -f adhan/adhan.mp3 ]; then mkdir -p android/app/src/main/res/raw && cp adhan/adhan.mp3 android/app/src/main/res/raw/adhan.mp3 && echo "adhan bundled"; else echo "no adhan.mp3"; fi
+
+# أيقونة التطبيق: تُنسخ الأيقونات الجاهزة وتُحذف أيقونة أندرويد التكيفية الافتراضية
+if [ -d android-res ]; then
+  cp -r android-res/mipmap-* android/app/src/main/res/
+  rm -rf android/app/src/main/res/mipmap-anydpi-v26
+  echo "icon installed"
+fi
