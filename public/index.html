@@ -1011,6 +1011,7 @@ function extraSettings(){
   const t=store.get('tone',0),sy=SY.doc?(store.get('sync_on',true)?'مفعّلة':'متوقفة'):'غير متاحة في هذا العرض';
   return`<h4>نغمة التنبيه (تعمل والتطبيق مفتوح)</h4><div class="opts">${['نغمة قصيرة','جرس','نغمة هادئة'].map((n,i)=>`<button class="chip" data-mx="tone" data-a="${i}" aria-pressed="${i===t}">${n}</button>`).join('')}</div>
   <h4>صوت التنبيه</h4><div class="opts" style="flex-direction:column;align-items:stretch"><button class="chip" style="text-align:start;border-radius:14px" data-mx="adhan" data-a="1" aria-pressed="${store.get('adhan',false)}">أذان عند دخول الوقت</button><button class="chip" style="text-align:start;border-radius:14px" data-mx="adhan" data-a="0" aria-pressed="${!store.get('adhan',false)}">صوت التنبيه العادي</button></div>
+  ${window.notifDiag?`<h4>فحص التنبيهات</h4><div class="opts" style="flex-direction:column;align-items:stretch"><button class="chip" style="text-align:start;border-radius:14px" data-mx="ntest" data-a="0">اختبار إشعار بعد ١٠ ثوانٍ</button><button class="chip" style="text-align:start;border-radius:14px" data-mx="ntest" data-a="1">اختبار صوت الأذان بعد ١٠ ثوانٍ</button><pre id="ndiag" style="white-space:pre-wrap;font:13px/1.7 inherit;color:var(--muted);margin:6px 2px 0"></pre></div>`:''}
   <h4>عرض الصلوات</h4><div class="opts" style="flex-direction:column;align-items:stretch"><button class="chip" style="text-align:start;border-radius:14px" data-mx="p3" data-a="1" aria-pressed="${P3()}">ثلاثة أوقات: الفجر، الظهران، العشاءان</button><button class="chip" style="text-align:start;border-radius:14px" data-mx="p3" data-a="0" aria-pressed="${!P3()}">خمسة أوقات منفصلة</button></div>
   <h4>المزامنة بين أجهزتك</h4><div class="opts"><button class="chip" data-mx="syncon" aria-pressed="${!!(SY.doc&&store.get('sync_on',true))}"${SY.doc?'':' disabled'}>${sy}</button></div><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">تُحفظ بياناتك (الصلوات، القضاء، الختمة، المحفوظات) في حسابك الخاص وتظهر على أجهزتك الأخرى. عند التعارض تغلب آخر نسخة عُدّلت.</p>`;
 }
@@ -1075,6 +1076,7 @@ document.addEventListener('click',e=>{
     case'dcopy':{const d=DM[a];return d&&copy(d.t+'\n'+d.p.map(x=>x[0]==='§'||x[0]==='※'?x.slice(1):x).join('\n')+'\n— مفاتيح الجنان')}
     case'dfs':{const c=store.get('nfs',22),n=NFS[(NFS.indexOf(c)+1)%NFS.length];store.set('nfs',n);const b=$('#mxBody .ntext');if(b)b.style.setProperty('--nfs',n+'px');return}
     case'tone':store.set('tone',+a);beep(+a);return settingsSheet();
+    case'ntest':{const el=$('#ndiag');if(el)el.textContent='جارٍ الفحص…';window.notifDiag(a==='1').then(x=>{const e=$('#ndiag');if(e)e.textContent=x});return}
     case'adhan':store.set('adhan',a==='1');return settingsSheet();
     case'p3':store.set('p3',a==='1');lastKey='';renderHome(true);return settingsSheet();
     case'syncon':store.set('sync_on',!store.get('sync_on',true));if(store.get('sync_on',true))syncPush();return settingsSheet();

@@ -20,6 +20,23 @@
   const GR=()=>P3()
     ?[['fajr',['fajr'],'الفجر'],['dhuhr',['dhuhr','asr'],'الظهر والعصر'],['maghrib',['maghrib','isha'],'المغرب والعشاء']]
     :PR.map(([k,n])=>[k,[k],n]);
+  /* ---------- تشخيص التنبيهات ---------- */
+  window.notifDiag=async function(adhan){
+    const r=[];
+    try{
+      const p=await LN.checkPermissions();r.push('إذن الإشعارات: '+(p.display==='granted'?'مفعّل ✓':'غير مفعّل ✗ ('+p.display+')'));
+      if(p.display!=='granted'){const q=await LN.requestPermissions();r.push('بعد الطلب: '+q.display)}
+    }catch(e){r.push('تعذّر فحص الإذن: '+e)}
+    try{const e=await LN.checkExactNotificationSetting();r.push('التنبيه الدقيق (المنبهات والتذكيرات): '+(e.exact_alarm==='granted'?'مفعّل ✓':'غير مفعّل ✗ ('+e.exact_alarm+')'))}catch(e){r.push('التنبيه الدقيق: غير مطلوب على هذا الإصدار')}
+    try{const ch=await LN.listChannels();r.push('القنوات: '+ch.channels.map(c=>c.id+(c.importance<3?'(صامتة!)':'')).join('، '))}catch(e){r.push('القنوات: '+e)}
+    try{
+      await LN.createChannel({id:'adhan',name:'الأذان',description:'أذان عند دخول وقت الصلاة',importance:5,visibility:1,vibration:true,sound:'adhan.mp3'});
+      await LN.schedule({notifications:[{id:999001,title:adhan?'اختبار الأذان':'اختبار التنبيه',body:'إن رأيت هذا الإشعار فالتنبيهات تعمل',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true},channelId:adhan?'adhan':'prayer'}]});
+      r.push('جدولت إشعار اختبار بعد 10 ثوانٍ. أغلق الشاشة وانتظر.');
+    }catch(e){r.push('فشل الجدولة: '+e)}
+    try{const pe=await LN.getPending();r.push('عدد التنبيهات المجدولة: '+pe.notifications.length)}catch(e){}
+    return r.join('\n');
+  };
   let busy=false,again=false;
   async function schedule(){
     if(!LN)return;if(busy){again=true;return}busy=true;
